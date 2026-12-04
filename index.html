@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURELLE Wedding Atelier — The Art of Your Everlasting Day</title>
+    
+    <!-- Google Fonts: Cormorant Garamond (Display Serif) & Manrope (Clean Editorial Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Manrope:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/webp" href="gambarasset/favicon.ico">
+    <meta property="og:image" content="https://raw.githubusercontent.com/solusilokal/demo-jasa-distributor/refs/heads/main/gambarasset/gambarSEO.webp">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: {
+                            DEFAULT: '#F5F2EB',
+                            pure: '#FBF9F4',
+                            secondary: '#E8E5DE'
+                        },
+                        dusty: '#A8B2B9',
+                        taupe: '#B7AA9A',
+                        gold: '#B49A70',
+                        charcoal: '#202020',
+                        softblack: '#111111',
+                        mutedgrey: '#77736D'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Manrope"', 'sans-serif'],
+                    },
+                    letterSpacing: {
+                        'editorial': '0.22em',
+                        'micro': '0.3em',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Editorial Styles */
+        body {
+            background-color: #F5F2EB;
+            color: #202020;
+            font-family: 'Manrope', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Custom Subtle Paper Grain Overlay */
+        .paper-texture {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.035;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Architectural Thin Lines & Hairlines */
+        .hairline-b {
+            border-bottom: 1px solid rgba(32, 32, 32, 0.14);
+        }
+        .hairline-t {
+            border-top: 1px solid rgba(32, 32, 32, 0.14);
+        }
+        .hairline-r {
+            border-right: 1px solid rgba(32, 32, 32, 0.14);
+        }
+        .hairline-l {
+            border-left: 1px solid rgba(32, 32, 32, 0.14);
+        }
+
+        /* Arch Image Frame (Zylyra Studio Inspired) */
+        .arch-frame {
+            border-radius: 9999px 9999px 0 0;
+        }
+
+        /* Torn Paper Edge Effect (Architecture Editorial Collage Inspired) */
+        .torn-paper-top {
+            clip-path: polygon(
+                0% 4%, 4% 1%, 9% 5%, 14% 2%, 19% 4%, 25% 0%, 31% 3%, 37% 1%, 
+                43% 4%, 49% 1%, 55% 5%, 61% 2%, 67% 4%, 73% 0%, 79% 3%, 85% 1%, 
+                91% 4%, 96% 1%, 100% 3%, 100% 100%, 0% 100%
+            );
+        }
+        .torn-paper-bottom {
+            clip-path: polygon(
+                0% 0%, 100% 0%, 100% 96%, 95% 99%, 89% 95%, 83% 98%, 77% 96%, 
+                71% 100%, 65% 97%, 59% 99%, 53% 96%, 47% 99%, 41% 95%, 35% 98%, 
+                29% 96%, 23% 100%, 17% 97%, 11% 99%, 5% 96%, 0% 98%
+            );
+        }
+
+        /* Vertical Side Labels */
+        .vertical-label {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+        }
+
+        /* Natural Botanical Shadow Simulation */
+        .botanical-shadow {
+            background: radial-gradient(ellipse at 85% 15%, rgba(32, 32, 32, 0.06) 0%, transparent 60%),
+                        radial-gradient(ellipse at 10% 80%, rgba(180, 154, 112, 0.08) 0%, transparent 55%);
+        }
+
+        /* Fine-Art Image Grading */
+        .fine-art-img {
+            filter: contrast(1.03) saturate(0.88) sepia(0.06);
+            transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s ease;
+        }
+        .group:hover .fine-art-img {
+            transform: scale(1.04);
+            filter: contrast(1.05) saturate(0.95) sepia(0.03);
+        }
+
+        /* Editorial Reveal Animation */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F5F2EB;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #B7AA9A;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #202020;
+        }
+    </style>
+</head>
+<body class="selection:bg-dusty selection:text-softblack">
+
+    <!-- Subtle Editorial Paper Texture Overlay -->
+    <div class="paper-texture"></div>
+
+    <!-- Navigation Header (Logo & Brand on Left, PNG Logo on Left of Brand Name) -->
+    <header id="navbar" class="sticky top-0 z-40 bg-ivory/90 backdrop-blur-md hairline-b transition-all duration-300">
+        <div class="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-16">
+            <div class="flex items-center justify-between h-20">
+                <!-- Left Brand Wordmark with PNG Logo on Left Side -->
+                <a href="#" class="flex items-center gap-3.5 group">
+                    <img 
+                        src="gambarasset/logo.webp" 
+                        alt="Logo AURELLE Wedding Atelier" 
+                        class="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover border border-gold/40 shadow-sm"
+                    >
+                    <div class="flex flex-col items-start">
+                        <span class="font-serif text-2xl sm:text-3xl tracking-[0.18em] font-normal text-softblack uppercase leading-none">
+                            AURELLE
+                        </span>
+                        <span class="text-[9px] tracking-[0.35em] uppercase text-mutedgrey mt-1 group-hover:text-gold transition-colors">
+                            Wedding Atelier
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Right Navigation Links (Bahasa Indonesia) -->
+                <nav class="hidden md:flex items-center space-x-7 text-xs tracking-editorial uppercase text-charcoal">
+                    <a href="#" class="hover:text-gold transition-colors py-2">01. Beranda</a>
+                    <a href="#curations" class="hover:text-gold transition-colors py-2">02. Layanan</a>
+                    <a href="#anthology" class="hover:text-gold transition-colors py-2">03. Portofolio</a>
+                    <a href="#process" class="hover:text-gold transition-colors py-2">04. Tahapan</a>
+                    <a href="#atelier" class="px-5 py-2.5 bg-charcoal text-ivory-pure hover:bg-gold hover:text-softblack transition-all duration-300 rounded-full text-[11px]">
+                        Konsultasi
+                    </a>
+                </nav>
+
+                <!-- Mobile Menu Button (Right on Mobile) -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 text-charcoal focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M4 8h16M4 16h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Menu (Bahasa Indonesia) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-ivory-pure hairline-b px-6 py-8 space-y-6">
+            <div class="flex flex-col space-y-4 text-sm tracking-editorial uppercase">
+                <a href="#" class="mobile-link py-2 hairline-b flex justify-between">
+                    <span>Beranda</span>
+                    <span class="font-serif italic text-mutedgrey">01</span>
+                </a>
+                <a href="#curations" class="mobile-link py-2 hairline-b flex justify-between">
+                    <span>Paket Layanan</span>
+                    <span class="font-serif italic text-mutedgrey">02</span>
+                </a>
+                <a href="#anthology" class="mobile-link py-2 hairline-b flex justify-between">
+                    <span>Portofolio Acara</span>
+                    <span class="font-serif italic text-mutedgrey">03</span>
+                </a>
+                <a href="#process" class="mobile-link py-2 hairline-b flex justify-between">
+                    <span>Tahapan Kerja</span>
+                    <span class="font-serif italic text-mutedgrey">04</span>
+                </a>
+            </div>
+            <div class="pt-2">
+                <a href="#atelier" class="mobile-link block w-full text-center py-3.5 bg-charcoal text-ivory-pure text-xs tracking-editorial uppercase rounded-full">
+                    Jadwalkan Konsultasi Privat
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Editorial Content -->
+    <main class="relative botanical-shadow">
+
+        <!-- =====================================================================
+             HERO SECTION: MAGAZINE COVER × ARCHITECTURAL ASYMMETRY
+        ====================================================================== -->
+        <section class="relative pt-8 pb-20 lg:pt-14 lg:pb-28 overflow-hidden hairline-b">
+            <div class="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-16 relative">
+                
+                <!-- Top Technical Annotation Bar (Bahasa Indonesia) -->
+                <div class="flex flex-wrap justify-between items-center text-[10px] sm:text-[11px] tracking-editorial uppercase text-mutedgrey pb-6 hairline-b mb-8 lg:mb-12">
+                    <div class="flex items-center space-x-3">
+                        <span class="inline-block w-2 h-2 rounded-full bg-gold"></span>
+                        <span>PERENCANAAN &amp; PENATAAN PERNIKAHAN EKSKLUSIF</span>
+                    </div>
+                    <div class="hidden sm:block">
+                        <span>EDISI 04 — KOLEKSI PERNIKAHAN INTIM</span>
+                    </div>
+                    <div>
+                        <span>YOGYAKARTA, INDONESIA</span>
+                    </div>
+                </div>
+
+                <!-- Asymmetric Editorial Cover Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-start">
+                    
+                    <!-- Left Column: Oversized Editorial Typography & Monochromatic Inset -->
+                    <div class="lg:col-span-7 flex flex-col justify-between z-10">
+                        <div>
+                            <p class="text-xs tracking-micro uppercase text-gold font-medium mb-4 flex items-center gap-2">
+                                <svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                                    <path d="M12 12c-3-4.5-8-6-9-2s2.5 7 9 4c6.5 3 10 0 9-4s-6-2.5-9 2z"/>
+                                    <path d="M12 12c-2.5 3-6 6.5-4.5 8.5s5-1.5 4.5-5.5c-.5 4 3 7.5 4.5 5.5S14.5 15 12 12z"/>
+                                </svg>
+                                <span>Pendekatan Penuh Makna untuk Hari Paling Bersejarah Anda</span>
+                            </p>
+
+                            <h1 class="font-serif text-5xl sm:text-7xl xl:text-[5.5rem] leading-[0.95] tracking-[-0.02em] font-light text-softblack">
+                                The Art of <br>
+                                Your <span class="italic font-normal text-charcoal">Everlasting</span> <br>
+                                Day.
+                            </h1>
+                        </div>
+
+                        <!-- Editorial Intro & Architectural Collage Inset -->
+                        <div class="mt-10 lg:mt-16 grid grid-cols-1 sm:grid-cols-12 gap-6 items-end">
+                            <!-- Monochromatic Small Editorial Inset -->
+                            <div class="sm:col-span-5 relative">
+                                <div class="relative overflow-hidden bg-ivory-secondary p-2 border border-charcoal/15">
+                                    <img 
+                                        src="gambarasset/wedding1.webp" 
+                                        onerror="this.src='https://placehold.co/400x500/E8E5DE/202020?text=Detail+Momen'"
+                                        alt="Detail pernikahan klasik hitam putih" 
+                                        class="w-full h-56 sm:h-64 object-cover grayscale contrast-125"
+                                    >
+                                    <div class="pt-2 flex justify-between items-center text-[9px] tracking-editorial uppercase text-mutedgrey">
+                                        <span>ARSIP 01.B</span>
+                                        <span>FILM 35MM</span>
+                                    </div>
+                                </div>
+                                <span class="hidden sm:block absolute -bottom-3 -right-3 text-charcoal/40 font-light text-lg">+</span>
+                            </div>
+
+                            <!-- Copy & CTA -->
+                            <div class="sm:col-span-7 sm:pl-4 space-y-6">
+                                <p class="text-sm sm:text-base leading-relaxed text-charcoal/85 font-light">
+                                    AURELLE Wedding Atelier adalah studio perencanaan dan kurasi pernikahan di Yogyakarta. Kami memadukan ketenangan komposisi arsitektural dengan kelembutan romansa fine-art untuk merancang perayaan yang intim, personal, dan tak lekang waktu.
+                                </p>
+                                
+                                <div class="flex flex-wrap items-center gap-4 pt-2">
+                                    <a href="#atelier" class="px-7 py-3.5 bg-charcoal text-ivory-pure text-xs tracking-editorial uppercase rounded-full hover:bg-gold hover:text-softblack transition-all duration-300 shadow-sm">
+                                        Jadwalkan Konsultasi
+                                    </a>
+                                    <a href="#anthology" class="px-6 py-3.5 border border-charcoal/30 text-charcoal text-xs tracking-editorial uppercase rounded-full hover:border-charcoal transition-all duration-300">
+                                        Lihat Portofolio
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Arch-Shaped Fine Art Portrait + Dusty Blue-Grey Accent Block -->
+                    <div class="lg:col-span-5 relative mt-6 lg:mt-0">
+                        <div class="hidden sm:block absolute -top-6 -right-6 w-4/5 h-[88%] bg-dusty/45 rounded-tl-[140px] -z-10"></div>
+                        
+                        <div class="relative mx-auto max-w-md lg:max-w-none">
+                            <div class="arch-frame overflow-hidden bg-ivory-secondary shadow-xl border border-ivory-pure/60 group">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=900&q=85" 
+                                    onerror="this.src='https://placehold.co/600x800/B7AA9A/FBF9F4?text=AURELLE+Editorial'"
+                                    alt="Potret pasangan dalam cahaya alami" 
+                                    class="w-full h-[460px] sm:h-[560px] object-cover fine-art-img"
+                                >
+                            </div>
+
+                            <!-- Overlapping Floating Editorial Badge -->
+                            <div class="torn-paper-top bg-ivory-pure p-5 sm:p-6 shadow-lg max-w-[255px] -mt-14 ml-4 sm:-ml-8 relative z-20 border-b border-charcoal/10">
+                                <div class="flex items-center justify-between text-[10px] tracking-editorial uppercase text-gold mb-1.5">
+                                    <span>CATATAN KURASI</span>
+                                    <span>✦</span>
+                                </div>
+                                <p class="font-serif italic text-lg leading-snug text-softblack">
+                                    "Setiap detail dirangkai layaknya puisi tenang di bawah cahaya pagi."
+                                </p>
+                                <p class="text-[10px] tracking-wider uppercase text-mutedgrey mt-2">
+                                    Yogyakarta — Sleman — Bantul
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Vertical Editorial Side Label -->
+                        <div class="hidden xl:flex items-center space-x-3 absolute -right-10 top-1/2 -translate-y-1/2 vertical-label text-[10px] tracking-micro uppercase text-mutedgrey">
+                            <span>AURELLE ATELIER</span>
+                            <span>—</span>
+                            <span>PERENCANA PERNIKAHAN</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 01: FILOSOFI & NILAI STUDIO
+        ====================================================================== -->
+        <section id="philosophy" class="py-20 lg:py-32 relative hairline-b">
+            <div class="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-16">
+                
+                <!-- Section Header (Bahasa Indonesia) -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-12 hairline-b items-end reveal-up">
+                    <div class="lg:col-span-3">
+                        <span class="font-serif italic text-4xl sm:text-5xl text-gold block">01.</span>
+                        <span class="text-[11px] tracking-micro uppercase text-mutedgrey mt-1 block">FILOSOFI KAMI</span>
+                    </div>
+                    <div class="lg:col-span-9">
+                        <h2 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-light leading-[1.08] text-softblack">
+                            Perpaduan <span class="italic">ketepatan rencana</span> dan kehangatan emosi setiap momen.
+                        </h2>
+                    </div>
+                </div>
+
+                <!-- Asymmetric Content Layout -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 pt-14 items-center">
+                    
+                    <!-- Left: Layered Collage Composition -->
+                    <div class="lg:col-span-6 relative reveal-up">
+                        <div class="grid grid-cols-12 gap-4 items-center">
+                            <div class="col-span-7 overflow-hidden rounded-t-full bg-ivory-secondary group">
+                                <img 
+                                    src="gambarasset/wedding2.webp" 
+                                    onerror="this.src='https://placehold.co/500x700/E8E5DE/202020?text=Upacara+Intim'"
+                                    alt="Upacara pernikahan intim dalam cahaya alami" 
+                                    class="w-full h-[380px] sm:h-[460px] object-cover fine-art-img"
+                                >
+                            </div>
+                            
+                            <div class="col-span-5 space-y-4">
+                                <div class="bg-dusty text-softblack p-6 rounded-2xl">
+                                    <span class="text-[10px] tracking-editorial uppercase block opacity-75 mb-2">TRANSFORMASI</span>
+                                    <p class="font-serif text-xl sm:text-2xl italic leading-snug">
+                                        Seperti kupu-kupu yang lahir dari ketenangan, setiap pernikahan bertumbuh dari perencanaan yang penuh kesadaran.
+                                    </p>
+                                </div>
+                                <div class="overflow-hidden rounded-b-3xl bg-ivory-secondary group">
+                                    <img 
+                                        src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=600&q=80" 
+                                        onerror="this.src='https://placehold.co/400x400/B7AA9A/202020?text=Keanggunan+Pengantin'"
+                                        alt="Tekstur gaun pengantin dan cahaya lembut" 
+                                        class="w-full h-48 sm:h-56 object-cover fine-art-img"
+                                    >
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4 flex items-center justify-between text-[10px] tracking-editorial uppercase text-mutedgrey pt-2 hairline-t">
+                            <span>BAGIAN I — HARMONI &amp; STRUKTUR</span>
+                            <span>SKALA 1:100</span>
+                        </div>
+                    </div>
+
+                    <!-- Right: Brand Positioning & Three Core Pillars (Bahasa Indonesia) -->
+                    <div class="lg:col-span-6 lg:pl-10 space-y-8 reveal-up">
+                        <div class="space-y-4">
+                            <p class="text-xs tracking-micro uppercase text-gold">POSISI &amp; PENDEKATAN</p>
+                            <p class="text-base sm:text-lg text-charcoal/90 font-light leading-relaxed">
+                                Di tengah hiruk-pikuk persiapan pernikahan, <strong class="font-medium text-softblack">AURELLE Wedding Atelier</strong> hadir sebagai ruang kurasi yang tenang bagi pasangan usia 23–35 tahun di Yogyakarta dan sekitarnya. Kami tidak sekadar menyusun jadwal—kami merancang alur pengalaman emosional dan estetika ruang.
+                            </p>
+                        </div>
+
+                        <!-- 3 Core Advantages -->
+                        <div class="space-y-6 pt-4 hairline-t">
+                            <div class="flex items-start gap-5">
+                                <span class="font-serif italic text-2xl text-gold">I.</span>
+                                <div>
+                                    <h3 class="font-serif text-xl sm:text-2xl text-softblack">Kurasi Pernikahan Personal</h3>
+                                    <p class="text-sm text-mutedgrey font-light mt-1 leading-relaxed">
+                                        Perencanaan yang disesuaikan secara mendalam dengan karakter, cerita personal, serta visi estetika setiap pasangan—tanpa template generik.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-5 pt-4 hairline-t">
+                                <span class="font-serif italic text-2xl text-gold">II.</span>
+                                <div>
+                                    <h3 class="font-serif text-xl sm:text-2xl text-softblack">Koordinasi Vendor Terstruktur</h3>
+                                    <p class="text-sm text-mutedgrey font-light mt-1 leading-relaxed">
+                                        Koordinasi vendor terkurasi, manajemen anggaran transparan, serta rundown presisi untuk memastikan hari perayaan berjalan tanpa celah.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-5 pt-4 hairline-t">
+                                <span class="font-serif italic text-2xl text-gold">III.</span>
+                                <div>
+                                    <h3 class="font-serif text-xl sm:text-2xl text-softblack">Detail Visual &amp; Kenyamanan Tamu</h3>
+                                    <p class="text-sm text-mutedgrey font-light mt-1 leading-relaxed">
+                                        Perhatian menyeluruh pada pencahayaan alami, palet warna, komposisi tata ruang, hingga kenyamanan intim setiap tamu yang hadir.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 02: PAKET LAYANAN PERNIKAHAN
+        ====================================================================== -->
+        <section id="curations" class="py-20 lg:py-32 bg-dusty/35 relative hairline-b">
+            <div class="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-16">
+                
+                <!-- Section Header (Bahasa Indonesia) -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between pb-12 hairline-b gap-6 reveal-up">
+                    <div>
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="font-serif italic text-4xl text-charcoal">02.</span>
+                            <span class="text-[11px] tracking-micro uppercase text-charcoal/75">PAKET LAYANAN</span>
+                        </div>
+                        <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-softblack">
+                            Pilihan <span class="italic">Pendampingan</span> Acara
+                        </h2>
+                    </div>
+                    <p class="max-w-md text-sm text-charcoal/80 font-light leading-relaxed">
+                        Tiga tingkatan pendampingan yang dirancang untuk menjawab kebutuhan fase persiapan Anda di Kota Yogyakarta, Sleman, Bantul, maupun Kulon Progo.
+                    </p>
+                </div>
+
+                <!-- Asymmetric Editorial Service Layout -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-14 items-stretch">
+                    
+                    <!-- Tier 01: Perencanaan Penuh -->
+                    <div class="lg:col-span-5 bg-ivory-pure p-8 sm:p-10 rounded-t-[80px] rounded-b-2xl border border-charcoal/10 flex flex-col justify-between shadow-sm reveal-up">
+                        <div>
+                            <div class="flex justify-between items-center text-[10px] tracking-editorial uppercase text-gold mb-6">
+                                <span>PAKET I — LENGKAP</span>
+                                <span>8–14 BULAN SEBELUM ACARA</span>
+                            </div>
+                            <h3 class="font-serif text-3xl sm:text-4xl text-softblack mb-3">
+                                Perencanaan <span class="italic">Menyeluruh</span>
+                            </h3>
+                            <p class="text-xs tracking-editorial uppercase text-mutedgrey mb-6">
+                                Perencanaan Pernikahan Penuh &amp; Arahan Konsep
+                            </p>
+                            <p class="text-sm text-charcoal/85 font-light leading-relaxed mb-8">
+                                Pendampingan menyeluruh sejak konsep awal, pemilihan lokasi heritage atau vila privat di Yogyakarta, penyusunan panduan konsep visual, negosiasi vendor, hingga eksekusi hari H.
+                            </p>
+                            
+                            <ul class="space-y-3 text-xs sm:text-sm text-charcoal/85 font-light border-t border-charcoal/10 pt-6">
+                                <li class="flex items-center gap-3">
+                                    <span class="text-gold">✦</span> Konsep Visual &amp; Panduan Dekorasi
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <span class="text-gold">✦</span> Kurasi Lokasi &amp; Manajemen Anggaran
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <span class="text-gold">✦</span> Koordinasi Penuh Seluruh Vendor
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <span class="text-gold">✦</span> 8–10 Tim Profesional di Hari Acara
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="pt-8 mt-8 hairline-t flex items-center justify-between">
+                            <div>
+                                <span class="text-[10px] tracking-editorial uppercase text-mutedgrey block">ESTIMASI BIAYA</span>
+                                <span class="font-serif text-xl text-softblack">Penawaran Khusus</span>
+                            </div>
+                            <button onclick="selectService('Paket I — Perencanaan Menyeluruh')" class="px-5 py-2.5 bg-charcoal text-ivory-pure text-[11px] tracking-editorial uppercase rounded-full hover:bg-gold hover:text-softblack transition-colors">
+                                Pilih Paket
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Stacked Editorial Modules (Tier 02 & Tier 03) -->
+                    <div class="lg:col-span-7 flex flex-col justify-between gap-8">
+                        
+                        <!-- Tier 02: Pendampingan Parsial -->
+                        <div class="bg-ivory p-8 sm:p-10 rounded-3xl border border-charcoal/10 relative overflow-hidden reveal-up">
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+                                <div class="sm:col-span-8">
+                                    <div class="flex items-center gap-3 text-[10px] tracking-editorial uppercase text-gold mb-3">
+                                        <span>PAKET II — PENYELARASAN</span>
+                                        <span>•</span>
+                                        <span>3–6 BULAN SEBELUM ACARA</span>
+                                    </div>
+                                    <h3 class="font-serif text-3xl text-softblack mb-2">
+                                        Pendampingan <span class="italic">Parsial</span> &amp; Penataan
+                                    </h3>
+                                    <p class="text-sm text-charcoal/80 font-light leading-relaxed mb-5">
+                                        Ideal bagi pasangan yang telah mengamankan lokasi dan vendor utama, namun membutuhkan arahan estetika yang selaras serta penyusunan teknis menjelang hari pernikahan.
+                                    </p>
+                                    <div class="flex flex-wrap gap-2 text-[11px] text-charcoal/80">
+                                        <span class="px-3 py-1 bg-ivory-secondary rounded-full">Penyelarasan Konsep</span>
+                                        <span class="px-3 py-1 bg-ivory-secondary rounded-full">Rapat Teknis Vendor</span>
+                                        <span class="px-3 py-1 bg-ivory-secondary rounded-full">Penyusunan Susunan Acara</span>
+                                    </div>
+                                </div>
+                                <div class="sm:col-span-4 flex sm:justify-end">
+                                    <button onclick="selectService('Paket II — Pendampingan Parsial & Penataan')" class="w-full sm:w-auto px-5 py-3 border border-charcoal text-charcoal text-[11px] tracking-editorial uppercase rounded-full hover:bg-charcoal hover:text-ivory-pure transition-colors">
+                                        Pilih Paket II
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tier 03: Koordinasi Hari H -->
+                        <div class="bg-charcoal text-ivory-pure p-8 sm:p-10 rounded-3xl relative overflow-hidden reveal-up">
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+                                <div class="sm:col-span-8">
+                                    <div class="flex items-center gap-3 text-[10px] tracking-editorial uppercase text-gold mb-3">
+                                        <span>PAKET III — KOORDINASI HARI H</span>
+                                        <span>•</span>
+                                        <span>6 MINGGU TERAKHIR</span>
+                                    </div>
+                                    <h3 class="font-serif text-3xl text-ivory-pure mb-2">
+                                        Koordinasi <span class="italic text-gold">Hari</span> Pernikahan
+                                    </h3>
+                                    <p class="text-sm text-ivory-pure/75 font-light leading-relaxed mb-5">
+                                        Pengambilalihan penuh koordinasi lapangan, gladi resik keluarga, manajemen waktu prosesi akad/pemberkatan hingga resepsi intim agar Anda dan keluarga hadir sepenuhnya dalam momen.
+                                    </p>
+                                    <div class="flex flex-wrap gap-2 text-[11px] text-ivory-pure/85">
+                                        <span class="px-3 py-1 bg-white/10 rounded-full">Pemandu Alur Acara</span>
+                                        <span class="px-3 py-1 bg-white/10 rounded-full">Protokol Keluarga &amp; Tamu</span>
+                                        <span class="px-3 py-1 bg-white/10 rounded-full">Koordinasi Lapangan Vendor</span>
+                                    </div>
+                                </div>
+                                <div class="sm:col-span-4 flex sm:justify-end">
+                                    <button onclick="selectService('Paket III — Koordinasi Hari Pernikahan')" class="w-full sm:w-auto px-5 py-3 bg-gold text-softblack text-[11px] tracking-editorial uppercase rounded-full hover:bg-ivory-pure transition-colors font-medium">
+                                        Pilih Paket III
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 03: PORTOFOLIO ACARA (INTERACTIVE FILTER & MODAL)
+        ====================================================================== -->
+        <section id="anthology" class="py-20 lg:py-32 relative hairline-b">
+            <div class="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-16">
+                
+                <!-- Header + Interactive Filter Controls (Bahasa Indonesia) -->
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between pb-10 hairline-b gap-6 reveal-up">
+                    <div>
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="font-serif italic text-4xl text-gold">03.</span>
+                            <span class="text-[11px] tracking-micro uppercase text-mutedgrey">PORTOFOLIO TERPILIH</span>
+                        </div>
+                        <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-light text-softblack">
+                            Kisah <span class="italic">Cinta</span> Terkurasi
+                        </h2>
+                    </div>
+
+                    <!-- Interactive Category Tabs (Bahasa Indonesia) -->
+                    <div class="flex flex-wrap gap-2" role="tablist">
+                        <button class="filter-btn active px-4 py-2 rounded-full text-[11px] tracking-editorial uppercase transition-all bg-charcoal text-ivory-pure" data-filter="all">
+                            Semua Kisah (04)
+                        </button>
+                        <button class="filter-btn px-4 py-2 rounded-full text-[11px] tracking-editorial uppercase transition-all border border-charcoal/20 text-charcoal hover:border-charcoal" data-filter="heritage">
+                            Adat &amp; Vila
+                        </button>
+                        <button class="filter-btn px-4 py-2 rounded-full text-[11px] tracking-editorial uppercase transition-all border border-charcoal/20 text-charcoal hover:border-charcoal" data-filter="intimate">
+                            Taman Intim
+                        </button>
+                        <button class="filter-btn px-4 py-2 rounded-full text-[11px] tracking-editorial uppercase transition-all border border-charcoal/20 text-charcoal hover:border-charcoal" data-filter="architectural">
+                            Aula Minimalis
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Asymmetric Editorial Magazine Spread Grid -->
+                <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pt-14">
+                    
+                    <!-- Story 01 -->
+                    <article class="portfolio-item md:col-span-7 group cursor-pointer reveal-up" data-category="heritage" onclick="openStoryModal(0)">
+                        <div class="relative overflow-hidden arch-frame bg-ivory-secondary">
+                            <img 
+                                src="gambarasset/wedding3.webp" 
+                                onerror="this.src='https://placehold.co/800x950/E8E5DE/202020?text=Nadia+%26+Raka'"
+                                alt="Pernikahan Adat Modern Nadia dan Raka" 
+                                class="w-full h-[440px] sm:h-[580px] object-cover fine-art-img"
+                            >
+                            <div class="absolute top-6 right-6 bg-ivory-pure/90 backdrop-blur-sm px-3.5 py-1.5 rounded-full text-[10px] tracking-editorial uppercase text-charcoal">
+                                SLEMAN, YOGYAKARTA
+                            </div>
+                        </div>
+                        <div class="pt-5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 hairline-b pb-4">
+                            <div>
+                                <span class="text-[10px] tracking-editorial uppercase text-gold block mb-1">KISAH NO. 01 — ADAT &amp; VILA</span>
+                                <h3 class="font-serif text-3xl sm:text-4xl text-softblack group-hover:text-gold transition-colors">
+                                    Nadia <span class="italic font-light">&amp;</span> Raka
+                                </h3>
+                            </div>
+                            <span class="text-xs tracking-editorial uppercase text-mutedgrey group-hover:text-charcoal transition-colors">
+                                Lihat Detail →
+                            </span>
+                        </div>
+                    </article>
+
+                    <!-- Story 02 -->
+                    <article class="portfolio-item md:col-span-5 md:mt-20 group cursor-pointer reveal-up" data-category="intimate" onclick="openStoryModal(1)">
+                        <div class="relative overflow-hidden rounded-2xl bg-ivory-secondary">
+                            <img 
+                                src="gambarasset/wedding4.webp" 
+                                onerror="this.src='https://placehold.co/650x750/B7AA9A/FBF9F4?text=Clara+%26+Dimas'"
+                                alt="Perayaan Taman Intim Clara dan Dimas" 
+                                class="w-full h-[380px] sm:h-[440px] object-cover fine-art-img"
+                            >
+                            <div class="absolute bottom-4 left-4 bg-charcoal/85 text-ivory-pure px-3 py-1 rounded-full text-[10px] tracking-editorial uppercase">
+                                85 TAMU • BANTUL
+                            </div>
+                        </div>
+                        <div class="pt-5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 hairline-b pb-4">
+                            <div>
+                                <span class="text-[10px] tracking-editorial uppercase text-gold block mb-1">KISAH NO. 02 — TAMAN INTIM</span>
+                                <h3 class="font-serif text-2xl sm:text-3xl text-softblack group-hover:text-gold transition-colors">
+                                    Clara <span class="italic font-light">&amp;</span> Dimas
+                                </h3>
+                            </div>
+                            <span class="text-xs tracking-editorial uppercase text-mutedgrey group-hover:text-charcoal transition-colors">
+                                Lihat Detail →
+                            </span>
+                        </div>
+                    </article>
+
+                    <!-- Story 03 -->
+                    <article class="portfolio-item md:col-span-5 group cursor-pointer reveal-up" data-category="architectural" onclick="openStoryModal(2)">
+                        <div class="relative overflow-hidden rounded-t-3xl bg-ivory-secondary">
+                            <img 
+                                src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=800&q=85" 
+                                onerror="this.src='https://placehold.co/650x750/A8B2B9/202020?text=Alya+%26+Bima'"
+                                alt="Pernikahan Aula Minimalis Alya dan Bima" 
+                                class="w-full h-[360px] sm:h-[420px] object-cover fine-art-img grayscale hover:grayscale-0 transition-all duration-700"
+                            >
+                            <div class="absolute top-4 left-4 bg-ivory-pure/90 px-3 py-1 rounded-full text-[10px] tracking-editorial uppercase text-charcoal">
+                                KOTA YOGYAKARTA
+                            </div>
+                        </div>
+                        <div class="pt-5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 hairline-b pb-4">
+                            <div>
+                                <span class="text-[10px] tracking-editorial uppercase text-gold block mb-1">KISAH NO. 03 — AULA MINIMALIS</span>
+                                <h3 class="font-serif text-2xl sm:text-3xl text-softblack group-hover:text-gold transition-colors">
+                                    Alya <span class="italic font-light">&amp;</span> Bima
+                                </h3>
+                            </div>
+                            <span class="text-xs tracking-editorial uppercase text-mutedgrey group-hover:text-charcoal transition-colors">
+                                Lihat Detail →
+                            </span>
+                        </div>
+                    </article>
+
+                    <!-- Story 04 -->
+                    <article class="portfolio-item md:col-span-7 md:mt-10 group cursor-pointer reveal-up" data-category="heritage" onclick="openStoryModal(3)">
+                        <div class="relative overflow-hidden rounded-b-[90px] bg-ivory-secondary">
+                            <img 
+                                src="gambarasset/wedding5.webp" 
+                                onerror="this.src='https://placehold.co/850x650/E8E5DE/202020?text=Sekar+%26+Wira'"
+                                alt="Pernikahan Perbukitan Sekar dan Wira" 
+                                class="w-full h-[380px] sm:h-[470px] object-cover fine-art-img"
+                            >
+                            <div class="absolute top-6 right-6 bg-ivory-pure/90 backdrop-blur-sm px-3.5 py-1.5 rounded-full text-[10px] tracking-editorial uppercase text-charcoal">
+                                PERBUKITAN KULON PROGO
+                            </div>
+                        </div>
+                        <div class="pt-5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 hairline-b pb-4">
+                            <div>
+                                <span class="text-[10px] tracking-editorial uppercase text-gold block mb-1">KISAH NO. 04 — ADAT &amp; VILA</span>
+                                <h3 class="font-serif text-3xl sm:text-4xl text-softblack group-hover:text-gold transition-colors">
+                                    Sekar <span class="italic font-light">&amp;</span> Wira
+                                </h3>
+                            </div>
+                            <span class="text-xs tracking-editorial uppercase text-mutedgrey group-hover:text-charcoal transition-colors">
+                                Lihat Detail →
+                            </span>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 04: TAHAPAN KERJA & TESTIMONI KLIEN
+        ====================================================================== -->
+        <section id="process" class="py-20 lg:py-32 bg-ivory-secondary/60 relative hairline-b">
+            <div class="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-16">
+                
+                <!-- Header (Bahasa Indonesia) -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pb-12 hairline-b items-end reveal-up">
+                    <div class="lg:col-span-3">
+                        <span class="font-serif italic text-4xl sm:text-5xl text-gold block">04.</span>
+                        <span class="text-[11px] tracking-micro uppercase text-mutedgrey mt-1 block">TAHAPAN KERJA</span>
+                    </div>
+                    <div class="lg:col-span-9">
+                        <h2 class="font-serif text-3xl sm:text-5xl font-light text-softblack">
+                            Empat Langkah <span class="italic">Perencanaan</span> Terukur
+                        </h2>
+                    </div>
+                </div>
+
+                <!-- 4 Architectural Timeline Steps (Bahasa Indonesia) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pt-12 reveal-up">
+                    <div class="p-6 bg-ivory-pure rounded-2xl border border-charcoal/10 relative">
+                        <span class="text-[10px] tracking-micro uppercase text-gold block mb-3">TAHAP 01</span>
+                        <h3 class="font-serif text-2xl text-softblack mb-2">Diskusi &amp; Cerita</h3>
+                        <p class="text-xs sm:text-sm text-mutedgrey font-light leading-relaxed">
+                            Sesi diskusi mendalam di studio Prawirotaman atau daring untuk memahami dinamika keluarga, nilai budaya, dan skala perayaan.
+                        </p>
+                    </div>
+
+                    <div class="p-6 bg-ivory-pure rounded-2xl border border-charcoal/10 relative">
+                        <span class="text-[10px] tracking-micro uppercase text-gold block mb-3">TAHAP 02</span>
+                        <h3 class="font-serif text-2xl text-softblack mb-2">Arahan Konsep Visual</h3>
+                        <p class="text-xs sm:text-sm text-mutedgrey font-light leading-relaxed">
+                            Penyusunan palet warna, tata letak arsitektural lokasi, pemilihan bunga musiman, serta kurasi vendor yang selaras visi.
+                        </p>
+                    </div>
+
+                    <div class="p-6 bg-ivory-pure rounded-2xl border border-charcoal/10 relative">
+                        <span class="text-[10px] tracking-micro uppercase text-gold block mb-3">TAHAP 03</span>
+                        <h3 class="font-serif text-2xl text-softblack mb-2">Persiapan Teknis</h3>
+                        <p class="text-xs sm:text-sm text-mutedgrey font-light leading-relaxed">
+                            Penyusunan jadwal menit-ke-menit, koordinasi teknis lintas vendor, serta gladi resik untuk memastikan ketenangan seluruh pihak.
+                        </p>
+                    </div>
+
+                    <div class="p-6 bg-ivory-pure rounded-2xl border border-charcoal/10 relative">
+                        <span class="text-[10px] tracking-micro uppercase text-gold block mb-3">TAHAP 04</span>
+                        <h3 class="font-serif text-2xl text-softblack mb-2">Hari Perayaan</h3>
+                        <p class="text-xs sm:text-sm text-mutedgrey font-light leading-relaxed">
+                            Eksekusi penuh di lapangan dengan standar keramahtamahan tinggi, menjaga ritme acara tetap hangat, intim, dan berkesan.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Editorial Pull-Quote / Client Reflection -->
+                <div class="mt-16 pt-14 hairline-t grid grid-cols-1 lg:grid-cols-12 gap-8 items-center reveal-up">
+                    <div class="lg:col-span-2 flex items-center gap-3">
+                        <div class="w-14 h-14 rounded-full bg-dusty/50 flex items-center justify-center font-serif italic text-2xl text-softblack">
+                            “
+                        </div>
+                        <span class="text-[10px] tracking-editorial uppercase text-mutedgrey">ULASAN KLIEN</span>
+                    </div>
+                    <div class="lg:col-span-7">
+                        <blockquote class="font-serif italic text-2xl sm:text-3xl lg:text-4xl text-softblack leading-snug font-light">
+                            "AURELLE mengubah kecemasan persiapan pernikahan kami menjadi proses kreatif yang menenangkan. Setiap sudut terasa seperti halaman majalah seni namun tetap hangat bagi keluarga."
+                        </blockquote>
+                    </div>
+                    <div class="lg:col-span-3 lg:text-right">
+                        <p class="font-serif text-xl text-softblack">Nadia &amp; Raka</p>
+                        <p class="text-[11px] tracking-editorial uppercase text-mutedgrey mt-1">Pernikahan Vila Intim, Sleman</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             SECTION 05: KONSULTASI & LOKASI STUDIO
+        ====================================================================== -->
+        <section id="atelier" class="py-20 lg:py-32 relative">
+            <div class="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-16">
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+                    
+                    <!-- Left Column: Studio Heading, Location Direct Link & Clear Map Preview -->
+                    <div class="lg:col-span-5 space-y-8 reveal-up">
+                        <div>
+                            <div class="flex items-center gap-3 mb-2">
+                                <span class="font-serif italic text-4xl text-gold">05.</span>
+                                <span class="text-[11px] tracking-micro uppercase text-mutedgrey">KONSULTASI &amp; LOKASI</span>
+                            </div>
+                            <h2 class="font-serif text-4xl sm:text-5xl font-light text-softblack leading-tight">
+                                Jadwalkan <span class="italic">Sesi</span> Diskusi Privat
+                            </h2>
+                            <p class="text-sm text-charcoal/80 font-light leading-relaxed mt-4">
+                                Kunjungi studio kami di Yogyakarta atau hubungi tim kami melalui WhatsApp untuk berdiskusi mengenai rencana hari bahagia Anda.
+                            </p>
+                        </div>
+
+                        <!-- Studio Metadata Card with Direct Google Maps Link & Clear Map Preview -->
+                        <div class="bg-ivory-pure p-7 rounded-3xl border border-charcoal/10 space-y-5">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-1">
+                                    <span class="text-[10px] tracking-editorial uppercase text-gold block">ALAMAT STUDIO</span>
+                                    <a href="https://maps.google.com/?q=Jl.+Prawirotaman+No.+28,+Mergangsan,+Yogyakarta" target="_blank" rel="noopener noreferrer" class="text-[10px] tracking-editorial uppercase text-charcoal underline underline-offset-4 hover:text-gold transition-colors">
+                                        Buka di Google Maps ↗
+                                    </a>
+                                </div>
+                                <p class="text-sm text-softblack font-normal">
+                                    Jl. Prawirotaman No. 28, Mergangsan,<br>
+                                    Kota Yogyakarta, Daerah Istimewa Yogyakarta
+                                </p>
+                            </div>
+
+                            <!-- Embedded Google Maps Clear Preview -->
+                            <div class="overflow-hidden rounded-2xl border border-charcoal/15 shadow-inner bg-ivory-secondary">
+                                <iframe 
+                                    title="Peta Lokasi AURELLE Wedding Atelier Yogyakarta"
+                                    src="https://maps.google.com/maps?q=Jl.%20Prawirotaman%20No.%2028,%20Mergangsan,%20Yogyakarta&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+                                    class="w-full h-56 sm:h-64 border-0" 
+                                    loading="lazy" 
+                                    referrerpolicy="no-referrer-when-downgrade">
+                                </iframe>
+                            </div>
+
+                            <div class="pt-4 hairline-t flex flex-wrap items-center gap-3">
+                                <a href="https://wa.me/6289529605601" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp 0895-2960-5601" class="inline-flex items-center gap-2.5 px-4 py-2.5 bg-charcoal text-ivory-pure hover:bg-gold hover:text-softblack rounded-full text-xs transition-all duration-300 shadow-sm">
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                                        <path d="M20.52 3.48A11.86 11.86 0 0012.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.59 5.96L0 24l6.31-1.65a11.87 11.87 0 005.76 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43zM12.08 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 7c0 5.45-4.44 9.88-9.89 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+                                    </svg>
+                                    <span>0895-2960-5601</span>
+                                </a>
+                                <a href="https://www.instagram.com/solusilokal.id/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Solusilokal.ID" class="w-10 h-10 inline-flex items-center justify-center bg-ivory-secondary hover:bg-charcoal text-charcoal hover:text-ivory-pure rounded-full transition-all duration-300">
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                                        <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                                    </svg>
+                                </a>
+                                <a href="https://www.tiktok.com/@solusilokal.id" target="_blank" rel="noopener noreferrer" aria-label="TikTok Solusilokal.ID" class="w-10 h-10 inline-flex items-center justify-center bg-ivory-secondary hover:bg-charcoal text-charcoal hover:text-ivory-pure rounded-full transition-all duration-300">
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                                        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Interactive Consultation Form -->
+                    <div class="lg:col-span-7 bg-ivory-pure p-8 sm:p-12 rounded-[36px] border border-charcoal/15 shadow-sm reveal-up">
+                        <div class="flex items-center justify-between pb-6 mb-8 hairline-b">
+                            <div>
+                                <span class="text-[10px] tracking-editorial uppercase text-gold block">FORMULIR KONSULTASI PRIVAT</span>
+                                <h3 class="font-serif text-2xl sm:text-3xl text-softblack mt-1">Ceritakan Rencana Perayaan Anda</h3>
+                            </div>
+                            <span class="hidden sm:inline-block font-serif italic text-mutedgrey text-lg">2026 / 2027</span>
+                        </div>
+
+                        <form id="consultation-form" class="space-y-6">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="couple-names" class="block text-[11px] tracking-editorial uppercase text-charcoal mb-2">
+                                        Nama Pasangan *
+                                    </label>
+                                    <input type="text" id="couple-names" required placeholder="Contoh: Nadia & Raka" 
+                                        class="w-full px-4 py-3.5 bg-ivory/60 border border-charcoal/20 rounded-xl text-sm text-softblack placeholder:text-mutedgrey/60 focus:outline-none focus:border-gold transition-colors">
+                                </div>
+                                <div>
+                                    <label for="whatsapp-number" class="block text-[11px] tracking-editorial uppercase text-charcoal mb-2">
+                                        Nomor WhatsApp *
+                                    </label>
+                                    <input type="tel" id="whatsapp-number" required placeholder="0895-2960-5601" 
+                                        class="w-full px-4 py-3.5 bg-ivory/60 border border-charcoal/20 rounded-xl text-sm text-softblack placeholder:text-mutedgrey/60 focus:outline-none focus:border-gold transition-colors">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                                <div>
+                                    <label for="wedding-date" class="block text-[11px] tracking-editorial uppercase text-charcoal mb-2">
+                                        Estimasi Tanggal
+                                    </label>
+                                    <input type="date" id="wedding-date" 
+                                        class="w-full px-4 py-3.5 bg-ivory/60 border border-charcoal/20 rounded-xl text-sm text-softblack focus:outline-none focus:border-gold transition-colors">
+                                </div>
+                                <div>
+                                    <label for="wedding-area" class="block text-[11px] tracking-editorial uppercase text-charcoal mb-2">
+                                        Area Lokasi
+                                    </label>
+                                    <select id="wedding-area" 
+                                        class="w-full px-4 py-3.5 bg-ivory/60 border border-charcoal/20 rounded-xl text-sm text-softblack focus:outline-none focus:border-gold transition-colors">
+                                        <option value="Kota Yogyakarta">Kota Yogyakarta</option>
+                                        <option value="Sleman">Sleman</option>
+                                        <option value="Bantul">Bantul</option>
+                                        <option value="Kulon Progo">Kulon Progo</option>
+                                        <option value="Area Yogyakarta & Sekitarnya">Sekitar Yogyakarta</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="guest-count" class="block text-[11px] tracking-editorial uppercase text-charcoal mb-2">
+                                        Estimasi Tamu
+                                    </label>
+                                    <select id="guest-count" 
+                                        class="w-full px-4 py-3.5 bg-ivory/60 border border-charcoal/20 rounded-xl text-sm text-softblack focus:outline-none focus:border-gold transition-colors">
+                                        <option value="Intimate (< 100 Tamu)">Intim (&lt; 100 Tamu)</option>
+                                        <option value="Medium (100 - 250 Tamu)">Menengah (100–250 Tamu)</option>
+                                        <option value="Grand (250 - 500 Tamu)">Besar (250–500 Tamu)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="service-tier" class="block text-[11px] tracking-editorial uppercase text-charcoal mb-2">
+                                    Paket Layanan yang Diminati
+                                </label>
+                                <select id="service-tier" 
+                                    class="w-full px-4 py-3.5 bg-ivory/60 border border-charcoal/20 rounded-xl text-sm text-softblack focus:outline-none focus:border-gold transition-colors">
+                                    <option value="Paket I — Perencanaan Menyeluruh">Paket I — Perencanaan Menyeluruh</option>
+                                    <option value="Paket II — Pendampingan Parsial & Penataan">Paket II — Pendampingan Parsial &amp; Penataan</option>
+                                    <option value="Paket III — Koordinasi Hari Pernikahan">Paket III — Koordinasi Hari Pernikahan</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="story-notes" class="block text-[11px] tracking-editorial uppercase text-charcoal mb-2">
+                                    Cerita &amp; Nuansa yang Diimpikan
+                                </label>
+                                <textarea id="story-notes" rows="3" placeholder="Ceritakan sedikit tentang suasana acara, lokasi impian, atau detail personal yang ingin Anda hadirkan..." 
+                                    class="w-full px-4 py-3.5 bg-ivory/60 border border-charcoal/20 rounded-xl text-sm text-softblack placeholder:text-mutedgrey/60 focus:outline-none focus:border-gold transition-colors"></textarea>
+                            </div>
+
+                            <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <p class="text-[11px] text-mutedgrey font-light">
+                                    * Ringkasan konsultasi siap dikirim langsung ke WhatsApp admin.
+                                </p>
+                                <button type="submit" class="px-8 py-4 bg-charcoal text-ivory-pure text-xs tracking-editorial uppercase rounded-full hover:bg-gold hover:text-softblack transition-all duration-300 shadow-md">
+                                    Buat Ringkasan Konsultasi
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         MAGAZINE EDITORIAL COLOPHON FOOTER
+    ====================================================================== -->
+    <footer class="bg-softblack text-ivory-pure pt-16 pb-10">
+        <div class="max-w-[1440px] mx-auto px-5 sm:px-10 lg:px-16">
+            
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-14 border-b border-white/15">
+                <!-- Brand Colophon -->
+                <div class="md:col-span-5 space-y-4">
+                    <div class="flex items-center gap-3.5">
+                        <img 
+                            src="gambarasset/logo.webp" 
+                            alt="Logo AURELLE Wedding Atelier" 
+                            class="w-11 h-11 rounded-full object-cover border border-gold/50 shadow-sm"
+                        >
+                        <div>
+                            <span class="font-serif text-3xl sm:text-4xl tracking-[0.18em] uppercase block leading-none">AURELLE</span>
+                            <span class="text-[9px] tracking-[0.35em] uppercase text-ivory-pure/60 mt-1 block">Wedding Atelier</span>
+                        </div>
+                    </div>
+                    <p class="font-serif italic text-xl text-gold">The Art of Your Everlasting Day.</p>
+                    <p class="text-xs text-ivory-pure/65 font-light leading-relaxed max-w-sm">
+                        Wedding Organizer, Wedding Planning &amp; Event Coordination Studio berbasis di Yogyakarta. Merancang perayaan pernikahan dengan pendekatan arsitektural, personal, dan penuh ketenangan.
+                    </p>
+                    <!-- Social & Direct Icon Logo CTAs (WhatsApp, Instagram, TikTok) -->
+                    <div class="pt-3 flex items-center gap-3.5">
+                        <a href="https://wa.me/6289529605601" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp AURELLE" title="WhatsApp: 0895-2960-5601"
+                           class="w-11 h-11 rounded-full bg-gold text-softblack hover:bg-ivory-pure hover:scale-105 flex items-center justify-center transition-all duration-300 shadow-md">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                                <path d="M20.52 3.48A11.86 11.86 0 0012.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.59 5.96L0 24l6.31-1.65a11.87 11.87 0 005.76 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43zM12.08 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 7c0 5.45-4.44 9.88-9.89 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.instagram.com/solusilokal.id/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Solusilokal.ID" title="Instagram @solusilokal.id"
+                           class="w-11 h-11 rounded-full border border-white/25 text-ivory-pure hover:border-gold hover:bg-gold hover:text-softblack hover:scale-105 flex items-center justify-center transition-all duration-300">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.tiktok.com/@solusilokal.id" target="_blank" rel="noopener noreferrer" aria-label="TikTok Solusilokal.ID" title="TikTok @solusilokal.id"
+                           class="w-11 h-11 rounded-full border border-white/25 text-ivory-pure hover:border-gold hover:bg-gold hover:text-softblack hover:scale-105 flex items-center justify-center transition-all duration-300">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Navigation Index (Bahasa Indonesia) -->
+                <div class="md:col-span-3 space-y-3">
+                    <span class="text-[10px] tracking-micro uppercase text-gold block mb-3">INDEKS HALAMAN</span>
+                    <ul class="space-y-2 text-xs tracking-editorial uppercase text-ivory-pure/80">
+                        <li><a href="#" class="hover:text-gold transition-colors">01. Beranda</a></li>
+                        <li><a href="#curations" class="hover:text-gold transition-colors">02. Layanan</a></li>
+                        <li><a href="#anthology" class="hover:text-gold transition-colors">03. Portofolio</a></li>
+                        <li><a href="#process" class="hover:text-gold transition-colors">04. Tahapan Kerja</a></li>
+                        <li><a href="#atelier" class="hover:text-gold transition-colors">05. Konsultasi</a></li>
+                    </ul>
+                </div>
+
+                <!-- Studio Coordinates with Icons -->
+                <div class="md:col-span-4 space-y-3.5">
+                    <span class="text-[10px] tracking-micro uppercase text-gold block mb-3">INFORMASI STUDIO</span>
+                    <div class="flex items-start gap-3 text-xs text-ivory-pure/80 font-light">
+                        <svg class="w-4 h-4 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21c-4.418-4.418-7-7.582-7-11a7 7 0 1114 0c0 3.418-2.582 6.582-7 11z"/>
+                            <circle cx="12" cy="10" r="2.5"/>
+                        </svg>
+                        <a href="https://maps.google.com/?q=Jl.+Prawirotaman+No.+28,+Mergangsan,+Yogyakarta" target="_blank" rel="noopener noreferrer" class="hover:text-gold underline underline-offset-4 transition-colors leading-relaxed">
+                            Jl. Prawirotaman No. 28, Mergangsan, Yogyakarta
+                        </a>
+                    </div>
+                    <div class="flex items-center gap-3 text-xs text-ivory-pure/80 font-light">
+                        <svg class="w-4 h-4 text-gold shrink-0 fill-current" viewBox="0 0 24 24">
+                            <path d="M20.52 3.48A11.86 11.86 0 0012.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.59 5.96L0 24l6.31-1.65a11.87 11.87 0 005.76 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43zM12.08 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 7c0 5.45-4.44 9.88-9.89 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+                        </svg>
+                        <a href="https://wa.me/6289529605601" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition-colors">
+                            0895-2960-5601
+                        </a>
+                    </div>
+                    <div class="flex items-center gap-3 text-xs text-ivory-pure/80 font-light">
+                        <svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/>
+                        </svg>
+                        <span>Senin–Sabtu, 09.00–17.00 WIB</span>
+                    </div>
+                    <div class="flex items-start gap-3 text-xs text-ivory-pure/80 font-light">
+                        <svg class="w-4 h-4 text-gold shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"/>
+                        </svg>
+                        <span class="leading-relaxed">Area Layanan: Kota Yogyakarta, Sleman, Bantul, Kulon Progo</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Magazine Metadata Strip -->
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-[10px] tracking-editorial uppercase text-ivory-pure/50">
+                <span>© 2026 AURELLE WEDDING ATELIER</span>
+                <a href="https://www.solusilokal.id/" target="_blank" rel="noopener noreferrer" class="hover:text-gold transition-colors">
+                    Developed by Solusilokal.ID
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         FLOATING WHATSAPP ICON LOGO CTA
+    ====================================================================== -->
+    <a href="https://wa.me/6289529605601" target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp 0895-2960-5601" title="Chat WhatsApp: 0895-2960-5601"
+       class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-charcoal text-gold border border-gold/50 shadow-xl hover:bg-gold hover:text-softblack hover:scale-105 flex items-center justify-center transition-all duration-300">
+        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+            <path d="M20.52 3.48A11.86 11.86 0 0012.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.59 5.96L0 24l6.31-1.65a11.87 11.87 0 005.76 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43zM12.08 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 7c0 5.45-4.44 9.88-9.89 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+        </svg>
+    </a>
+
+    <!-- =====================================================================
+         EDITORIAL STORY READER MODAL (PORTOFOLIO DETAIL)
+    ====================================================================== -->
+    <div id="story-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-softblack/75 backdrop-blur-sm p-4 sm:p-6">
+        <div class="bg-ivory-pure max-w-3xl w-full rounded-3xl overflow-hidden shadow-2xl border border-charcoal/15 relative">
+            <button onclick="closeStoryModal()" aria-label="Tutup Detail Kisah" class="absolute top-5 right-5 z-10 w-10 h-10 rounded-full bg-ivory-pure/90 text-charcoal hover:bg-charcoal hover:text-ivory-pure flex items-center justify-center transition-colors shadow-sm">
+                ✕
+            </button>
+            <div class="grid grid-cols-1 md:grid-cols-12">
+                <div class="md:col-span-5 bg-ivory-secondary">
+                    <img id="modal-story-img" src="" alt="Detail Kisah Pernikahan" class="w-full h-64 md:h-full object-cover fine-art-img">
+                </div>
+                <div class="md:col-span-7 p-7 sm:p-9 space-y-5">
+                    <div>
+                        <span id="modal-story-tag" class="text-[10px] tracking-editorial uppercase text-gold block mb-1"></span>
+                        <h3 id="modal-story-title" class="font-serif text-3xl sm:text-4xl text-softblack"></h3>
+                        <p id="modal-story-location" class="text-xs tracking-editorial uppercase text-mutedgrey mt-1"></p>
+                    </div>
+                    <p id="modal-story-desc" class="text-sm text-charcoal/85 font-light leading-relaxed"></p>
+                    <div class="grid grid-cols-3 gap-3 pt-4 hairline-t text-xs">
+                        <div>
+                            <span class="text-[9px] tracking-editorial uppercase text-mutedgrey block">KONSEP</span>
+                            <span id="modal-story-concept" class="text-softblack font-medium mt-0.5 block"></span>
+                        </div>
+                        <div>
+                            <span class="text-[9px] tracking-editorial uppercase text-mutedgrey block">JUMLAH TAMU</span>
+                            <span id="modal-story-guests" class="text-softblack font-medium mt-0.5 block"></span>
+                        </div>
+                        <div>
+                            <span class="text-[9px] tracking-editorial uppercase text-mutedgrey block">PALET WARNA</span>
+                            <span id="modal-story-palette" class="text-softblack font-medium mt-0.5 block"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         CONSULTATION BRIEF SUMMARY MODAL
+    ====================================================================== -->
+    <div id="brief-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-softblack/75 backdrop-blur-sm p-4">
+        <div class="bg-ivory-pure max-w-lg w-full rounded-3xl p-7 sm:p-9 shadow-2xl border border-charcoal/15 space-y-5 relative">
+            <div class="flex items-center justify-between hairline-b pb-4">
+                <div>
+                    <span class="text-[10px] tracking-editorial uppercase text-gold block">RINGKASAN KONSULTASI</span>
+                    <h3 class="font-serif text-2xl text-softblack">Siap Dikirim ke Tim Kami</h3>
+                </div>
+                <button onclick="closeBriefModal()" aria-label="Tutup Ringkasan" class="w-9 h-9 rounded-full bg-ivory-secondary text-charcoal hover:bg-charcoal hover:text-ivory-pure flex items-center justify-center transition-colors">
+                    ✕
+                </button>
+            </div>
+
+            <textarea id="generated-brief-text" rows="9" readonly class="w-full p-4 bg-ivory border border-charcoal/15 rounded-2xl text-xs font-mono text-charcoal leading-relaxed focus:outline-none"></textarea>
+
+            <p id="copy-feedback" class="hidden text-xs text-gold font-medium">✓ Teks ringkasan berhasil disalin ke clipboard.</p>
+
+            <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                <button type="button" onclick="copyBriefText()" class="flex-1 py-3 px-4 border border-charcoal text-charcoal text-[11px] tracking-editorial uppercase rounded-full hover:bg-ivory-secondary transition-colors">
+                    Salin Teks
+                </button>
+                <a id="wa-direct-link" href="https://wa.me/6289529605601" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 bg-charcoal text-ivory-pure text-center text-[11px] tracking-editorial uppercase rounded-full hover:bg-gold hover:text-softblack transition-colors">
+                    Kirim via WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT INTERACTIVITY
+    ====================================================================== -->
+    <script>
+        // 1. Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 2. Editorial Scroll Reveal Observer
+        const revealElements = document.querySelectorAll('.reveal-up');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // 3. Portfolio Category Filter
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-charcoal', 'text-ivory-pure');
+                    b.classList.add('border', 'border-charcoal/20', 'text-charcoal');
+                });
+                btn.classList.add('bg-charcoal', 'text-ivory-pure');
+                btn.classList.remove('border', 'border-charcoal/20', 'text-charcoal');
+
+                const filterValue = btn.getAttribute('data-filter');
+
+                portfolioItems.forEach(item => {
+                    const itemCategory = item.getAttribute('data-category');
+                    if (filterValue === 'all' || filterValue === itemCategory) {
+                        item.style.display = 'block';
+                        setTimeout(() => item.classList.add('is-visible'), 50);
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 4. Portfolio Editorial Story Reader Data & Modal Logic
+        const storiesData = [
+            {
+                tag: "KISAH NO. 01 — ADAT & VILA",
+                title: "Nadia & Raka",
+                location: "Sleman, Yogyakarta",
+                img: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1000&q=85",
+                desc: "Menggabungkan sakralnya prosesi adat Yogyakarta dengan tata ruang terbuka berlatar siluet Merapi. AURELLE merancang alur perayaan yang intim dengan pencahayaan lilin alami saat senja, menciptakan suasana hangat yang menghubungkan dua keluarga besar tanpa sekat formalitas yang kaku.",
+                concept: "Adat Jawa Minimalis",
+                guests: "150 Tamu",
+                palette: "Gading, Taupe & Zaitun"
+            },
+            {
+                tag: "KISAH NO. 02 — TAMAN INTIM",
+                title: "Clara & Dimas",
+                location: "Bantul, Yogyakarta",
+                img: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1000&q=85",
+                desc: "Perayaan makan malam panjang (long-table dinner) di bawah rindang pepohonan tropis Bantul. Setiap detail menu, kaligrafi kartu nama di atas kertas katun, hingga alunan kuartet gesek dikurasi untuk menghadirkan pengalaman bersantap yang puitis dan personal.",
+                concept: "Perjamuan Taman Tropis",
+                guests: "85 Tamu",
+                palette: "Abu Kebiruan & Krem"
+            },
+            {
+                tag: "KISAH NO. 03 — AULA MINIMALIS",
+                title: "Alya & Bima",
+                location: "Kota Yogyakarta",
+                img: "https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1000&q=85",
+                desc: "Terinspirasi dari galeri seni kontemporer, pernikahan Alya dan Bima mengutamakan garis arsitektural bersih, instalasi kain linen menjuntai, dan permainan bayangan cahaya alami. Sebuah pernyataan bahwa kesederhanaan yang terukur mampu melahirkan kemewahan sejati.",
+                concept: "Galeri Arsitektural",
+                guests: "200 Tamu",
+                palette: "Monokrom, Gading & Emas"
+            },
+            {
+                tag: "KISAH NO. 04 — ADAT & VILA",
+                title: "Sekar & Wira",
+                location: "Perbukitan Kulon Progo",
+                img: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1000&q=85",
+                desc: "Berlangsung di perbukitan Menoreh, Kulon Progo, perayaan ini merayakan ketenangan alam dan keintiman. Kami mengatur logistik terpadu bagi seluruh tamu yang hadir dari luar kota agar setiap momen terasa mengalir lembut sejak pagi hingga malam.",
+                concept: "Romansa Senja Perbukitan",
+                guests: "120 Tamu",
+                palette: "Batu Pasir, Arang & Linen"
+            }
+        ];
+
+        const storyModal = document.getElementById('story-modal');
+
+        function openStoryModal(index) {
+            const story = storiesData[index];
+            document.getElementById('modal-story-tag').textContent = story.tag;
+            document.getElementById('modal-story-title').textContent = story.title;
+            document.getElementById('modal-story-location').textContent = story.location;
+            document.getElementById('modal-story-img').src = story.img;
+            document.getElementById('modal-story-desc').textContent = story.desc;
+            document.getElementById('modal-story-concept').textContent = story.concept;
+            document.getElementById('modal-story-guests').textContent = story.guests;
+            document.getElementById('modal-story-palette').textContent = story.palette;
+
+            storyModal.classList.remove('hidden');
+            storyModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeStoryModal() {
+            storyModal.classList.add('hidden');
+            storyModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        storyModal.addEventListener('click', (e) => {
+            if (e.target === storyModal) closeStoryModal();
+        });
+
+        // 5. Service Selection Pre-fill Helper
+        function selectService(serviceName) {
+            const serviceSelect = document.getElementById('service-tier');
+            serviceSelect.value = serviceName;
+            document.getElementById('atelier').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 6. Interactive Consultation Brief Generator & Clipboard Copy
+        const consultationForm = document.getElementById('consultation-form');
+        const briefModal = document.getElementById('brief-modal');
+        const briefTextarea = document.getElementById('generated-brief-text');
+        const waDirectLink = document.getElementById('wa-direct-link');
+        const copyFeedback = document.getElementById('copy-feedback');
+
+        consultationForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const names = document.getElementById('couple-names').value.trim();
+            const phone = document.getElementById('whatsapp-number').value.trim();
+            const date = document.getElementById('wedding-date').value || 'Belum ditentukan';
+            const area = document.getElementById('wedding-area').value;
+            const guests = document.getElementById('guest-count').value;
+            const service = document.getElementById('service-tier').value;
+            const notes = document.getElementById('story-notes').value.trim() || '-';
+
+            const briefText = 
+`AURELLE WEDDING ATELIER — RINGKASAN KONSULTASI
+--------------------------------------------
+Pasangan      : ${names}
+WhatsApp      : ${phone}
+Estimasi Tgl  : ${date}
+Area Lokasi   : ${area}
+Skala Tamu    : ${guests}
+Paket Layanan : ${service}
+Catatan Konsep: ${notes}
+--------------------------------------------
+Dikirim melalui Website AURELLE Wedding Atelier.`;
+
+            briefTextarea.value = briefText;
+            const encodedMsg = encodeURIComponent(briefText);
+            waDirectLink.href = `https://wa.me/6289529605601?text=${encodedMsg}`;
+
+            copyFeedback.classList.add('hidden');
+            briefModal.classList.remove('hidden');
+            briefModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        });
+
+        function closeBriefModal() {
+            briefModal.classList.add('hidden');
+            briefModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        briefModal.addEventListener('click', (e) => {
+            if (e.target === briefModal) closeBriefModal();
+        });
+
+        function copyBriefText() {
+            briefTextarea.select();
+            briefTextarea.setSelectionRange(0, 99999);
+            try {
+                document.execCommand('copy');
+                copyFeedback.classList.remove('hidden');
+            } catch (err) {
+                console.error('Copy failed', err);
+            }
+        }
+    </script>
+</body>
+</html>
